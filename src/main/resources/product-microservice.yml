@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: product-microservice
+  cloud:
+    config:
+      uri: http://localhost:8888
+      import-check:
+        enabled: false
+  config:
+    import: "optional:configserver:http://localhost:8888"  # Ajoutez l'URL complète ici
+  datasource:
+    url: jdbc:mysql://localhost:3306/ecommerce
+    username: root
+    password:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MariaDBDialect
+
+server:
+  port: 8081
+
+logging:
+  level:
+    root: INFO
+    org.springframework.web: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: info,health
+  endpoint:
+    info:
+      enabled: true
+  tracing:
+    sampling:
+      probability: 1.0
+  zipkin:
+    endpoint: http://localhost:9411/api/v2/spans
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
